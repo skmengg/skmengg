@@ -101,7 +101,7 @@
 				<h2 id="hero-title" class="display" data-reveal style="--d:1"><span class="line">Rooted in 1993.</span> <span class="line">Growing in six directions.</span></h2>
 				<p class="lead" data-reveal style="--d:2">We supply cement and steel, take on fabrication work, supply wood, and work in design, R&amp;D and additive manufacturing. Six businesses that have grown from one company since 1993.</p>
 			</div>
-			<div class="banyan" role="img" aria-label="Illustration of a banyan tree, whose hanging roots grow into new trunks"></div>
+			<div class="banyan" role="img" aria-label="Illustration of a banyan tree, whose hanging roots grow into new trunks" data-banyan-3d data-src="img/web/banyan.png"></div>
 		</section>
 
 		<section id="divisions" class="roots band" aria-label="Divisions, in the order they were founded">
@@ -141,6 +141,33 @@
 						<a class="more ext" href="https://additivcorp.co.in/">additivcorp.co.in</a>
 					</li>
 				</ol>
+			</div>
+		</section>
+
+		<section class="steel-stage" aria-labelledby="steel3d-title">
+			<div class="wrap">
+				<span class="eyebrow" data-reveal>Trading division</span>
+				<h2 id="steel3d-title" data-reveal style="--d:1">Steel, in every section.</h2>
+				<p class="lead" data-reveal style="--d:2">Turn each section to see its shape, then request a quote for the grade and size you need.</p>
+				<div class="steel-viewer" data-steel-viewer>
+					<div class="steel-canvas">
+						<img class="steel-fallback" src="img/web/p-beams.jpg" width="800" height="800" loading="lazy" alt="Mild steel I-beams">
+					</div>
+					<p class="steel-hint" aria-hidden="true">Drag to turn</p>
+					<div class="steel-picker" role="group" aria-label="Steel section to show">
+						<button type="button" data-kind="beam" data-name="Beams" data-spec="I-beams and H-beams in mild steel, from SAIL, JSW and Jindal." aria-pressed="true">Beams</button>
+						<button type="button" data-kind="channel" data-name="Channels" data-spec="Right-angled C sections for structures, from SAIL, JSW and Jindal." aria-pressed="false">Channels</button>
+						<button type="button" data-kind="angle" data-name="MS angles" data-spec="8 mm to 120 mm, all grades, from SAIL, JSW and Jindal." aria-pressed="false">Angles</button>
+						<button type="button" data-kind="pipe" data-name="Pipes and tubes" data-spec="All grades and sizes in mild steel, from SAIL, JSW and Jindal." aria-pressed="false">Pipes</button>
+						<button type="button" data-kind="tmt" data-name="TMT bars" data-spec="8 mm to 36 mm reinforcement bars, from SAIL, JSW, Jindal and more." aria-pressed="false">TMT bars</button>
+						<button type="button" data-kind="plate" data-name="Plates" data-spec="8 mm to 120 mm, MS and SS, from SAIL, JSW and Jindal." aria-pressed="false">Plates</button>
+					</div>
+					<p class="steel-caption" aria-live="polite"><span class="steel-name">Beams</span> <span class="steel-spec">I-beams and H-beams in mild steel, from SAIL, JSW and Jindal.</span></p>
+				</div>
+				<div class="actions">
+					<a class="btn btn--primary" href="https://forms.gle/udH8GoWvNUUVFoj26">Request a quote</a>
+					<a class="more" href="products.html#steel">All steel products</a>
+				</div>
 			</div>
 		</section>
 
@@ -292,6 +319,10 @@
 		</div>
 	</footer>
 
+	<script type="importmap">
+	{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/" } }
+	</script>
 	<script src="js/site.js" defer></script>
+	<script type="module" src="js/three-scenes.js"></script>
 </body>
 </html>

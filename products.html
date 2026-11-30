@@ -53,7 +53,7 @@
 	</header>
 
 	<main id="main">
-		<section class="hero hero--page band" aria-labelledby="page-title">
+		<section class="hero hero--page band" aria-labelledby="page-title" data-leaves>
 			<div class="wrap">
 				<span class="eyebrow">Trading division</span>
 				<h1 id="page-title">Cement and steel, supplied to spec.</h1>
@@ -188,6 +188,22 @@
 				<div class="section-head" data-reveal>
 					<h2 id="steel-title">Steel and allied products</h2>
 					<p class="lead">All structural steels, plus stainless steel, nickel alloys, cast alloys and tool steels.</p>
+				</div>
+
+				<div class="steel-viewer steel-viewer--panel" data-steel-viewer data-reveal>
+					<div class="steel-canvas">
+						<img class="steel-fallback" src="img/web/p-beams.jpg" width="800" height="800" loading="lazy" alt="Mild steel I-beams">
+					</div>
+					<p class="steel-hint" aria-hidden="true">Drag to turn</p>
+					<div class="steel-picker" role="group" aria-label="Steel section to show">
+						<button type="button" data-kind="beam" data-name="Beams" data-spec="I-beams and H-beams in mild steel, from SAIL, JSW and Jindal." aria-pressed="true">Beams</button>
+						<button type="button" data-kind="channel" data-name="Channels" data-spec="Right-angled C sections for structures, from SAIL, JSW and Jindal." aria-pressed="false">Channels</button>
+						<button type="button" data-kind="angle" data-name="MS angles" data-spec="8 mm to 120 mm, all grades, from SAIL, JSW and Jindal." aria-pressed="false">Angles</button>
+						<button type="button" data-kind="pipe" data-name="Pipes and tubes" data-spec="All grades and sizes in mild steel, from SAIL, JSW and Jindal." aria-pressed="false">Pipes</button>
+						<button type="button" data-kind="tmt" data-name="TMT bars" data-spec="8 mm to 36 mm reinforcement bars, from SAIL, JSW, Jindal and more." aria-pressed="false">TMT bars</button>
+						<button type="button" data-kind="plate" data-name="Plates" data-spec="8 mm to 120 mm, MS and SS, from SAIL, JSW and Jindal." aria-pressed="false">Plates</button>
+					</div>
+					<p class="steel-caption" aria-live="polite"><span class="steel-name">Beams</span> <span class="steel-spec">I-beams and H-beams in mild steel, from SAIL, JSW and Jindal.</span></p>
 				</div>
 
 				<div class="grid grid--3">
@@ -470,6 +486,10 @@
 		</div>
 	</footer>
 
+	<script type="importmap">
+	{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/" } }
+	</script>
 	<script src="js/site.js" defer></script>
+	<script type="module" src="js/three-scenes.js"></script>
 </body>
 </html>
