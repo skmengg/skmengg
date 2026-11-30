@@ -528,3 +528,74 @@ table.data td:last-child, table.data th:last-child { text-align: right; }
 }
 @media (prefers-reduced-transparency: reduce) { .band::before { display: none; } }
 @media (prefers-contrast: more) { .band { background: var(--forest); } .band::before { display: none; }  }
+
+/* ==========================================================================
+   Immersive 3D layer (js/three-scenes.js). Every rule here only applies once a
+   scene has started (.is-3d) or styles the canvas it adds; without WebGL the
+   static design above is what people see.
+   ========================================================================== */
+.scene-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* Living banyan: the CSS-masked artwork gives way to the 3D tree */
+[data-banyan-3d] { position: relative; }
+.band .banyan.is-3d {
+  -webkit-mask: none; mask: none; background: none; filter: none; animation: none;
+  width: min(1000px, 100%); aspect-ratio: 10 / 7; margin-top: clamp(16px, 4vw, 40px);
+}
+
+/* Drifting leaves behind page headers */
+[data-leaves] { position: relative; }
+.leaves-canvas { z-index: -1; pointer-events: none; }
+
+/* Steel viewer */
+.steel-stage {
+  position: relative; overflow: hidden; text-align: center; color: #fff;
+  padding: var(--section) 0;
+  background: radial-gradient(70% 55% at 50% 55%, #1f2b23 0%, #0d120f 75%);
+}
+.steel-stage h2 { color: #fff; }
+.steel-stage .eyebrow { color: var(--leaf); }
+.steel-stage .lead { color: #c5d0c7; max-width: 38rem; margin: 16px auto 0; }   /* 11.9:1 on #0d120f */
+.steel-stage .actions { justify-content: center; }
+.steel-stage .btn--primary { background: #fff; color: var(--forest); }
+.steel-stage .more { color: var(--leaf); }
+
+.steel-viewer { margin-top: clamp(24px, 4vw, 40px); }
+.steel-canvas {
+  position: relative; height: clamp(300px, 48vw, 560px); border-radius: 28px; overflow: hidden;
+  background: radial-gradient(60% 60% at 50% 50%, #26332a 0%, #0d120f 80%);
+  cursor: grab; touch-action: pan-y;
+}
+.steel-canvas:active { cursor: grabbing; }
+.steel-stage .steel-canvas { background: none; }
+.steel-fallback { width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.steel-viewer.is-3d .steel-fallback { display: none; }
+.steel-viewer:not(.is-3d) .steel-picker, .steel-viewer:not(.is-3d) .steel-hint { display: none; }
+
+.steel-hint { margin-top: 12px; font-size: var(--fs-footnote); color: #a9b5ab; }
+@media (pointer: coarse) { .steel-hint { display: none; } }
+
+.steel-picker { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+.steel-picker button {
+  min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid transparent; cursor: pointer;
+  font: inherit; font-size: 0.9375rem; font-weight: 500;
+  background: var(--track); color: var(--content);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.steel-picker button:hover { background: var(--line); }
+.steel-picker button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.steel-stage .steel-picker button { background: rgba(255,255,255,0.08); color: #fff; }
+.steel-stage .steel-picker button:hover { background: rgba(255,255,255,0.16); }
+.steel-stage .steel-picker button[aria-pressed="true"] { background: #fff; color: #0b3a16; }
+.steel-stage :focus-visible { outline-color: var(--leaf); }
+
+.steel-caption { margin-top: 16px; font-size: var(--fs-body); color: var(--content-2); }
+.steel-caption .steel-name { font-weight: 600; color: var(--content); margin-right: 6px; }
+.steel-stage .steel-caption { color: #c5d0c7; }
+.steel-stage .steel-caption .steel-name { color: #fff; }
+.steel-viewer--panel { margin: 0 0 clamp(32px, 5vw, 56px); text-align: center; }
+
+@media (prefers-contrast: more) {
+  .steel-stage { background: #0d120f; }
+  .steel-stage .lead, .steel-stage .steel-caption, .steel-hint { color: #fff; }
+}
